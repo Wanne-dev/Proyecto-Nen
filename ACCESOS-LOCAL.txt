@@ -1,0 +1,27 @@
+BANCA NEN - ACCESOS LOCALES (DATOS FICTICIOS)
+============================================
+No se envian correos reales. El backend usa EMAIL_PROVIDER=console.
+
+ADMINISTRADOR
+  Usuario:    admin@example.com
+  Contrasena: NenAdmin2026*
+  2FA:        ejecuta CODIGO-2FA.bat y pega el codigo de 6 digitos.
+
+USUARIO PRINCIPAL
+  Usuario:    usuario@example.com
+  Contrasena: NenUser2026*
+
+USUARIOS ADICIONALES (misma contrasena)
+  usuario1@example.com
+  usuario2@example.com
+  usuario3@example.com
+  usuario4@example.com
+  usuario5@example.com
+  usuario6@example.com
+  usuario7@example.com
+  usuario8@example.com
+  Contrasena: NenUser2026*
+
+URL:      http://localhost:5173/login
+API:      http://localhost:3000/api/v1/health
+Swagger:  http://localhost:3000/api/v1/docs

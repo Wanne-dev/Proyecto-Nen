@@ -1,0 +1,9 @@
+node_modules/
+.local/
+*.log
+backend-error.log
+frontend-error.log
+postgres.log
+.env
+app/backend/.env
+app/frontend/.env

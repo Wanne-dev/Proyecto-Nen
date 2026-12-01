@@ -14,8 +14,8 @@ const account = (kind, email, password, phone) => ({
   email, password, phone, firstName: kind === 'U' ? 'Usuario' : 'Administrador', lastName: 'Local',
   dateOfBirth: '1995-01-01', documentNumber: `LOCAL-${tag}-${kind}`, documentType: 'cc',
 });
-const normal = account('U', 'usuario@example.com', 'NenUsuario7-79fc656752', '+12025550142');
-const admin = account('A', 'wanne.lopez.1@gmail.com', 'NenAdmin9-89753730c1', '+12025550143');
+const normal = account('U', 'usuario@example.com', 'NenUser2026*', '+12025550142');
+const admin = account('A', 'admin@example.com', 'NenAdmin2026*', '+12025550143');
 const digest = (value) => createHash('sha256').update(value).digest('hex');
 const mode = process.argv[2] ?? 'iniciar';
 
