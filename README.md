@@ -11,19 +11,21 @@ Aplicación web con **saldo virtual y operaciones simuladas**. El inicio autenti
 3. Usa las credenciales de [`ACCESOS-LOCAL.txt`](ACCESOS-LOCAL.txt). El administrador requiere el codigo de `CODIGO-2FA.bat`.
 4. Para detener, ejecuta `DETENER-LOCAL.bat`.
 
-Este arranque usa PostgreSQL nativo, datos ficticios y `EMAIL_PROVIDER=console`: **no envia correos reales**. Si prefieres Docker, usa la seccion siguiente.
+Este arranque usa PostgreSQL nativo, datos ficticios y `EMAIL_PROVIDER=console`: **no envia correos reales**. Los logs quedan en `app/logs/`. Si prefieres Docker, usa la seccion siguiente.
+
+La raíz de la carpeta `BANCA-NEN` se mantiene mínima a propósito: `README.md`, `ACCESOS-LOCAL.txt`, los tres `.bat` de Windows, `perfil.env`, `.gitignore` y `app/`. Todo lo demás (scripts de soporte, composición Docker, fuentes) vive dentro de `app/`.
 
 ## Arranque local con Docker
 
 Abre Docker Desktop o inicia Docker Engine (Docker Compose v2) y, desde la carpeta `app`, ejecuta:
 
 ```sh
-docker compose --env-file ../perfil.env -f local-base.compose.yml -f ../docker-compose.accesos.yml up -d --build --wait --wait-timeout 300
+docker compose --env-file ../perfil.env -f local-base.compose.yml -f docker-compose.accesos.yml up -d --build --wait --wait-timeout 300
 ```
 
-En Windows también puedes ejecutar `INICIAR.bat` desde la carpeta `BANCA-NEN`. Abre <http://banca-nen.localhost:5184> y comprueba [la salud de la aplicación](http://banca-nen.localhost:5184/api/v1/health). El arranque habitual usa **un PostgreSQL 17**. Un migrador aplica el esquema antes de que la API acepte conexiones. No se necesita Redis ni FastAPI para el recorrido local; **Start IA** requiere `GEMINI_API_KEY` configurada solo en el backend. Si el proveedor responde `401` o `502`, la clave fue revocada o es inválida: genera una nueva y actualiza `app/backend/.env`.
+Abre <http://banca-nen.localhost:5184> y comprueba [la salud de la aplicación](http://banca-nen.localhost:5184/api/v1/health). El arranque habitual usa **un PostgreSQL 17**. Un migrador aplica el esquema antes de que la API acepte conexiones. No se necesita Redis ni FastAPI para el recorrido local; **Start IA** requiere `GEMINI_API_KEY` configurada solo en el backend. Si el proveedor responde `401` o `502`, la clave fue revocada o es inválida: genera una nueva y actualiza `app/backend/.env`.
 
-Para preparar las dos cuentas locales ejecuta `INICIAR.bat` desde la carpeta `BANCA-NEN`. Para obtener el código 2FA del administrador usa `INICIAR.bat codigo` en Docker o `CODIGO-2FA.bat` en el arranque nativo; con `EMAIL_PROVIDER=console` el código solo se imprime en la consola del backend. No se cambia una cuenta existente al repetir el proceso.
+Para obtener el código 2FA del administrador usa `CODIGO-2FA.bat`; con `EMAIL_PROVIDER=console` el código solo se imprime en la consola del backend. La instalación de dos cuentas descartables la prepara `app/scripts/crear-accesos.cjs` (ejecútalo desde `app/backend` con el backend compilado). No se cambia una cuenta existente al repetir el proceso.
 
 **Si ya tienes una instalación:** conserva el mismo proyecto Compose (`banca-nen` por defecto) y sus volúmenes, el `.env` privado y la clave de cifrado. Revisa [cómo actualizar sin perder datos](app/docs/setup/con-docker.md#actualizar-una-instalación-existente) antes de iniciar la versión nueva. No necesitas reiniciar el registro ni ejecutar un SQL manual.
 

@@ -21,7 +21,7 @@ const mode = process.argv[2] ?? 'iniciar';
 
 function guard() {
   const env = process.env;
-  assert(['iniciar', 'codigo'].includes(mode), 'Usa INICIAR.bat o CODIGO-ADMIN.bat desde la carpeta BANCA-NEN.');
+  assert(['iniciar', 'codigo'].includes(mode), 'Usa INICIAR-LOCAL.bat o CODIGO-2FA.bat desde la carpeta BANCA-NEN.');
   assert(env.NEN_FIXTURE_EDITION === tag && env.APP_MODE === 'virtual' && env.NODE_ENV === 'development'
     && env.FRONTEND_URL === base && env.AUTH_KEY_FILE === keyPath && ['false', 'true'].includes(env.MARKET_OFFLINE)
     && ['console', 'smtp'].includes(env.EMAIL_PROVIDER) && env.DB_HOST === 'postgres' && env.DB_NAME.endsWith(tag)
@@ -87,7 +87,7 @@ async function main() {
   const totp = (secret, step) => speakeasy.totp({ secret, encoding: 'base32', time: step * 30 });
 
   async function availableCode(state) {
-    assert(state?.ready, 'Primero ejecuta INICIAR.bat desde la carpeta BANCA-NEN para preparar las dos cuentas.');
+    assert(state?.ready, 'Primero ejecuta INICIAR-LOCAL.bat desde la carpeta BANCA-NEN para preparar las dos cuentas.');
     for (let attempt = 0; attempt < 3; attempt++) {
       const row = await byId(state.adminId);
       assert(row && row.email === admin.email && row.role === 'admin' && row.accountStatus === 'active'
@@ -105,10 +105,10 @@ async function main() {
         continue;
       }
       console.log(`Codigo 2FA: ${totp(unsealTotp(row.twoFactorSecret, row.id), step)}`);
-      console.log(`Escribelo ahora en el login (aprox. ${Math.floor(remaining / 1000)} s). Si vence o ya lo usaste, ejecuta CODIGO-ADMIN.bat desde la carpeta BANCA-NEN otra vez.`);
+      console.log(`Escribelo ahora en el login (aprox. ${Math.floor(remaining / 1000)} s). Si vence o ya lo usaste, ejecuta CODIGO-2FA.bat desde la carpeta BANCA-NEN otra vez.`);
       return;
     }
-    throw new Error('No se encontro un codigo nuevo. Vuelve a ejecutar CODIGO-ADMIN.bat desde la carpeta BANCA-NEN.');
+    throw new Error('No se encontro un codigo nuevo. Vuelve a ejecutar CODIGO-2FA.bat desde la carpeta BANCA-NEN.');
   }
 
   async function ensureVerified(input) {
@@ -207,7 +207,7 @@ async function main() {
       console.log('\nACCESOS DE ESTA INSTALACION LOCAL');
       await showAccount('Usuario', await byId(state.userId), normal, 'user');
       await showAccount('Administrador', await byId(state.adminId), admin, 'admin');
-      console.log(`Entra en ${base}/login. Para el 2FA del administrador ejecuta CODIGO-ADMIN.bat desde la carpeta BANCA-NEN cuando el login pida los seis digitos.`);
+      console.log(`Entra en ${base}/login. Para el 2FA del administrador ejecuta CODIGO-2FA.bat desde la carpeta BANCA-NEN cuando el login pida los seis digitos.`);
       console.log('No uses datos reales en esta copia.\n');
     } finally {
       try { await guardSession.query('SELECT pg_advisory_unlock($1, $2)', [1820500123, 5184]); }

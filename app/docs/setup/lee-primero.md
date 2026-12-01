@@ -2,6 +2,8 @@
 
 Esta copia **solo simula dinero**. Las dos cuentas están preparadas para este ZIP. No uses estas claves en una instalación real ni publiques la instalación local en Internet.
 
+> **Actualización:** los accesos directos de Docker (`INICIAR.bat`, `DETENER.bat`, `CODIGO-ADMIN.bat`) se retiraron de la raíz. En esta entrega usa `INICIAR-LOCAL.bat`, `DETENER-LOCAL.bat` y `CODIGO-2FA.bat`; las credenciales están en `ACCESOS-LOCAL.txt`.
+
 **Para ver el menú sin instalar:** abre `../../../PROBAR.html` y alterna **Usuario / Admin**. La vista no conecta tus cuentas. Para usar la aplicación completa, sigue los pasos de abajo.
 
 1. Si tienes abierta la instalación local anterior, detenla con su **`DETENER.bat`** desde la carpeta `BANCA-NEN`. No borres sus volúmenes. Extrae **todo el ZIP en una carpeta nueva**, sin sobrescribir la anterior.

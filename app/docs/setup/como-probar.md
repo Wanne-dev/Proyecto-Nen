@@ -4,11 +4,13 @@ Usa datos ficticios. Los saldos, depósitos, retiros y órdenes de este recorrid
 
 ## Arranque y cuenta desde CMD
 
-Abre Docker Desktop. En CMD, entra en la carpeta `BANCA-NEN` (la que contiene `INICIAR.bat`) y ejecuta:
+Abre Docker Desktop. En CMD, entra en la carpeta `BANCA-NEN` (la que contiene `INICIAR-LOCAL.bat`) y ejecuta:
 
 ```bat
-call INICIAR.bat
+INICIAR-LOCAL.bat
 ```
+
+Sin Docker: el arranque nativo usa PostgreSQL de la máquina y deja los logs en `app\logs\`. Para el arranque con Docker usa `docker compose --env-file ../perfil.env -f local-base.compose.yml -f docker-compose.accesos.yml up -d --build` desde la carpeta `app`.
 
 Al terminar el arranque se abre <http://localhost:5173>. Esa ventana queda mostrando los logs del backend; puedes abrir otra ventana de CMD en la misma carpeta y ejecutar uno de estos comandos:
 
