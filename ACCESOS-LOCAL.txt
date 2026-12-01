@@ -11,6 +11,10 @@ USUARIO PRINCIPAL
   Usuario:    usuario@example.com
   Contrasena: NenUser2026*
 
+USUARIO PERSONAL (tu cuenta)
+  Usuario:    wanne.lopez.1@gmail.com
+  Contrasena: NenWanne2026*
+
 USUARIOS ADICIONALES (misma contrasena)
   usuario1@example.com
   usuario2@example.com

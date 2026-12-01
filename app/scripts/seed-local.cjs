@@ -30,6 +30,7 @@ const EXTRA = Array.from({ length: 8 }, (_, i) => ({
   last: "Demo",
   doc: `USR-MOCK-${String(i + 1).padStart(2, "0")}`,
 }));
+const PERSONAL = { email: "wanne.lopez.1@gmail.com", pass: "NenWanne2026*", role: "user", first: "Wanne", last: "Lopez", doc: "USR-LOCAL-WANNE" };
 
 const ASSETS = [
   { symbol: "BTC", name: "Bitcoin", price: 110000, prev: 108500, volume: 42000, cap: 2170000000000, high: 111800, low: 107900 },
@@ -103,11 +104,13 @@ async function main() {
 
   const adminId = await upsertUser(db, ADMIN);
   const mainId = await upsertUser(db, MAIN);
+  const personalId = await upsertUser(db, PERSONAL);
   const extraIds = [];
   for (const u of EXTRA) extraIds.push(await upsertUser(db, u));
 
   const adminWallet = await ensureWallet(db, adminId, 10000000, 5000);
   const mainWallet = await ensureWallet(db, mainId, 2000000, 500);
+  await ensureWallet(db, personalId, 1500000, 375);
   for (const id of extraIds) await ensureWallet(db, id, 1000000, 250);
 
   await db.query(
