@@ -23,6 +23,6 @@ pause
 exit /b 0
 :error
 echo.
-echo No se pudo iniciar. Revisa backend.log, backend-error.log, frontend.log o postgres.log.
+echo No se pudo iniciar. Revisa app\logs\ en el explorador de archivos.
 pause
 exit /b 1
